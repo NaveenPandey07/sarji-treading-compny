@@ -45,10 +45,13 @@ The blueprint creates a web service, a managed PostgreSQL database, and wires th
 1. Connect this repository to Render and choose the blueprint flow.
 2. Render will create the web service and Postgres database from [render.yaml](render.yaml).
 3. The app will automatically deploy from the `main` branch on each commit.
-4. `NEXTAUTH_SECRET` is generated automatically for the service, so you do not need to pre-set it manually unless you want to override it.
+4. The deployment runs Prisma migrations and the seed script automatically, so the admin account and starter data are created in production after the first successful build.
+5. `NEXTAUTH_SECRET` is generated automatically for the service, so you do not need to pre-set it manually unless you want to override it.
 
 If you replace the defaults, make sure these values are present in Render:
 - `NEXTAUTH_SECRET`
 - `NEXTAUTH_URL`
 - `NEXT_PUBLIC_APP_URL`
 - `DATABASE_URL` (automatically provided by the managed Render PostgreSQL database)
+
+Once the deployment completes, open the Render URL to view the site and sign in with the admin credentials above.
