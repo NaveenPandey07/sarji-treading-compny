@@ -38,11 +38,17 @@ Modern, responsive agricultural trading website for Sarji Trading Company at Nig
 - Render
 - DigitalOcean
 
-Render deployment is supported via `render.yaml` in this repository.
-The service is configured for automatic deployment from the `main` branch, a managed PostgreSQL database, and production build/start commands.
+Render deployment is supported via [render.yaml](render.yaml) in this repository.
+The blueprint creates a web service, a managed PostgreSQL database, and wires the app to production build and start commands.
 
-Set the following Render environment variables if you replace the defaults:
+### Render setup
+1. Connect this repository to Render and choose the blueprint flow.
+2. Render will create the web service and Postgres database from [render.yaml](render.yaml).
+3. The app will automatically deploy from the `main` branch on each commit.
+4. `NEXTAUTH_SECRET` is generated automatically for the service, so you do not need to pre-set it manually unless you want to override it.
+
+If you replace the defaults, make sure these values are present in Render:
 - `NEXTAUTH_SECRET`
 - `NEXTAUTH_URL`
 - `NEXT_PUBLIC_APP_URL`
-- `DATABASE_URL` (automatically sourced from the managed Render PostgreSQL database)
+- `DATABASE_URL` (automatically provided by the managed Render PostgreSQL database)

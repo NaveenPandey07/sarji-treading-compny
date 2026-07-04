@@ -1,12 +1,13 @@
 services:
   - type: web
     name: sarji-trading-company
-    env: node
+    runtime: node
     branch: main
     plan: starter
     region: oregon
-    autoDeploy: true
-    buildCommand: pnpm install --frozen-lockfile && pnpm prisma generate && pnpm build && pnpm prisma migrate deploy && pnpm tsx prisma/seed.ts
+    autoDeployTrigger: commit
+    buildCommand: pnpm prisma generate && pnpm build
+    preDeployCommand: pnpm prisma migrate deploy && pnpm tsx prisma/seed.ts
     startCommand: pnpm start
     envVars:
       - key: NODE_ENV
@@ -16,9 +17,11 @@ services:
       - key: NEXT_PUBLIC_APP_URL
         value: https://sarji-trading-company.onrender.com
       - key: NEXTAUTH_SECRET
-        value: replace-with-a-secure-secret
+        generateValue: true
       - key: DATABASE_URL
-        fromDatabase: sarji-postgres
+        fromDatabase:
+          name: sarji-postgres
+          property: connectionString
 
 databases:
   - name: sarji-postgres
